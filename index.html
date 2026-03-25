@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Digital Stopwatch</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .stopwatch {
+      text-align: center;
+      background: #222;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    #display {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 1em;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .start { background: #28a745; color: white; }
+    .pause { background: #ffc107; color: black; }
+    .reset { background: #dc3545; color: white; }
+
+    button:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+<div class="stopwatch">
+  <div id="display">00:00:00</div>
+  <button class="start" onclick="start()">Start</button>
+  <button class="pause" onclick="pause()">Pause</button>
+  <button class="reset" onclick="reset()">Reset</button>
+</div>
+
+<script>
+  let timer = null;
+  let startTime = 0;
+  let elapsedTime = 0;
+  let running = false;
+
+  function start() {
+    if (!running) {
+      running = true;
+      startTime = Date.now() - elapsedTime;
+
+      timer = setInterval(() => {
+        elapsedTime = Date.now() - startTime;
+        updateDisplay();
+      }, 10);
+    }
+  }
+
+  function pause() {
+    if (running) {
+      running = false;
+      clearInterval(timer);
+    }
+  }
+
+  function reset() {
+    running = false;
+    clearInterval(timer);
+    elapsedTime = 0;
+    updateDisplay();
+  }
+
+  function updateDisplay() {
+    let time = elapsedTime;
+
+    let ms = Math.floor((time % 1000) / 10);
+    let sec = Math.floor((time / 1000) % 60);
+    let min = Math.floor((time / (1000 * 60)) % 60);
+
+    document.getElementById("display").textContent =
+      String(min).padStart(2, '0') + ":" +
+      String(sec).padStart(2, '0') + ":" +
+      String(ms).padStart(2, '0');
+  }
+</script>
+
+</body>
+</html>
